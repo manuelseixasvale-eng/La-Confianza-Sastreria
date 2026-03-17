@@ -1,0 +1,2296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="La Confianza — Escuela Superior de Sastrería. Fundada en 1865. La institución de sastrería más longeva de España.">
+  <meta property="og:title" content="La Confianza — Escuela Superior de Sastrería">
+  <meta property="og:description" content="Heredera de la antigua Sociedad de Sastres de España. 160 años formando artesanos en Madrid.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#160c06">
+  <title>La Confianza — Escuela Superior de Sastrería · Madrid · Est. 1865</title>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "La Confianza — Escuela Superior de Sastrería",
+    "foundingDate": "1865",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calle Fuencarral 45, 2ª Planta",
+      "addressLocality": "Madrid",
+      "postalCode": "28004",
+      "addressCountry": "ES"
+    },
+    "telephone": "+34915214835",
+    "email": "laconfianza@laconfianzasastres.org"
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-ink:       #160c06;
+      --color-cream:     #f4ede0;
+      --color-bronze:    #be9667;
+      --color-stone:     #d4c3aa;
+      --color-mist:      #ece5d8;
+      --color-bronze-dk: #8a6840;
+
+      --font-display: 'Cormorant Garamond', serif;
+      --font-ui:      'DM Sans', sans-serif;
+
+      --text-hero:    clamp(4rem, 10vw, 9rem);
+      --text-display: clamp(2.5rem, 5vw, 5rem);
+      --text-large:   clamp(1.6rem, 3vw, 2.8rem);
+      --text-body:    0.875rem;
+      --text-label:   0.72rem;
+    }
+
+    html { scroll-behavior: auto; }
+    body {
+      background: var(--color-ink);
+      color: var(--color-cream);
+      font-family: var(--font-ui);
+      font-size: var(--text-body);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAVIGATION ─────────────────────────────────────────────── */
+    #main-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 4rem;
+      transition: background 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
+    }
+    #main-nav.scrolled {
+      background: var(--color-cream);
+      box-shadow: 0 1px 0 var(--color-stone);
+      padding: 1rem 4rem;
+    }
+    #main-nav.scrolled .nav-logo text { fill: var(--color-ink); }
+    #main-nav.scrolled .nav-links a { color: var(--color-ink); }
+
+    .nav-logo {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+    }
+    .nav-logo svg { height: 28px; }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-stone);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 1px;
+      background: var(--color-bronze);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--color-cream); }
+    nav.scrolled .nav-links a:hover { color: var(--color-ink); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--color-stone);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    #main-nav.scrolled .nav-hamburger span { background: var(--color-ink); }
+
+    .nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--color-ink);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .nav-overlay.open { opacity: 1; pointer-events: all; }
+    .nav-overlay .overlay-links {
+      list-style: none;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .nav-overlay .overlay-links a {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 6vw, 4rem);
+      font-weight: 300;
+      color: var(--color-cream);
+      text-decoration: none;
+      display: block;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: color 0.3s ease;
+    }
+    .nav-overlay.open .overlay-links a {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .nav-overlay .overlay-links a:hover { color: var(--color-bronze); }
+    .overlay-close {
+      position: absolute;
+      top: 1.5rem; right: 2rem;
+      background: none;
+      border: none;
+      color: var(--color-stone);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* ─── HERO ───────────────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      height: 100svh;
+      min-height: 600px;
+      background: var(--color-ink);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.04;
+      pointer-events: none;
+    }
+    .hero-ghost {
+      position: absolute;
+      top: 50%;
+      left: 55%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-display);
+      font-size: 35vw;
+      font-weight: 300;
+      color: var(--color-bronze);
+      opacity: 0.07;
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 4rem;
+      max-width: 800px;
+    }
+    .hero-rule {
+      width: 60px;
+      height: 1px;
+      background: var(--color-bronze);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+    }
+    .hero-label {
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-stone);
+      margin-bottom: 1rem;
+      opacity: 0;
+    }
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: var(--text-hero);
+      font-weight: 300;
+      color: var(--color-cream);
+      line-height: 1.0;
+      margin-bottom: 1rem;
+      opacity: 0;
+    }
+    .hero-sub {
+      font-family: var(--font-ui);
+      font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+      font-weight: 200;
+      color: var(--color-bronze);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      opacity: 0;
+    }
+    .hero-body {
+      font-family: var(--font-ui);
+      font-size: var(--text-body);
+      font-weight: 300;
+      color: var(--color-stone);
+      max-width: 480px;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+    }
+    .hero-cta {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-bronze);
+      border: 1px solid var(--color-bronze);
+      padding: 1rem 2rem;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transition: color 0.3s ease;
+    }
+    .hero-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--color-bronze);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .hero-cta:hover { color: var(--color-ink); }
+    .hero-cta:hover::before { transform: scaleX(1); }
+    .hero-cta span { position: relative; z-index: 1; }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .hero-scroll span {
+      font-size: var(--text-label);
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-stone);
+      opacity: 0.5;
+    }
+    .hero-scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--color-bronze), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.1); }
+    }
+
+    /* ─── MARQUEE ────────────────────────────────────────────────── */
+    #marquee {
+      background: var(--color-cream);
+      border-top: 1px solid var(--color-bronze);
+      border-bottom: 1px solid var(--color-bronze);
+      padding: 18px 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      white-space: nowrap;
+      animation: marqueeScroll 40s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    .marquee-content {
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 200;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-bronze);
+      padding-right: 4rem;
+      flex-shrink: 0;
+    }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ─── HERITAGE ───────────────────────────────────────────────── */
+    #heritage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+    }
+    .heritage-left {
+      background: var(--color-ink);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6rem 4rem;
+      overflow: hidden;
+    }
+    .heritage-left::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          rgba(190,150,103,0.03) 0px, rgba(190,150,103,0.03) 1px,
+          transparent 1px, transparent 12px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(190,150,103,0.03) 0px, rgba(190,150,103,0.03) 1px,
+          transparent 1px, transparent 12px
+        );
+    }
+    .heritage-quote-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+    }
+    .heritage-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--color-cream);
+      line-height: 1.5;
+      margin-bottom: 2rem;
+    }
+    .heritage-attribution {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .heritage-attribution-rule {
+      width: 40px;
+      height: 1px;
+      background: var(--color-bronze);
+    }
+    .heritage-attribution-text {
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-bronze);
+    }
+
+    .heritage-right {
+      background: var(--color-cream);
+      padding: 6rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .heritage-right-label {
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-bronze);
+      margin-bottom: 3rem;
+    }
+    .timeline-item {
+      display: flex;
+      gap: 2rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--color-stone);
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .timeline-item:last-child { border-bottom: 1px solid var(--color-stone); }
+    .timeline-year {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      color: var(--color-bronze);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 100px;
+    }
+    .timeline-desc {
+      font-family: var(--font-ui);
+      font-size: var(--text-body);
+      font-weight: 300;
+      color: var(--color-ink);
+      padding-top: 0.25rem;
+      line-height: 1.7;
+    }
+
+    /* ─── COURSES — STACKING FOLIOS ──────────────────────────────── */
+    #courses-wrapper {
+      position: relative;
+    }
+
+    .course-folio {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 55% 45%;
+      overflow: hidden;
+    }
+
+    /* Thin shadow at top edge of each stacked folio — shows depth */
+    .course-folio + .course-folio::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(to bottom, rgba(22,12,6,0.18), transparent);
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .folio-content {
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 7rem 4rem 5rem 6rem;
+      overflow: hidden;
+    }
+    .folio-content--light { background: var(--color-cream); }
+    .folio-content--dark  { background: var(--color-ink); }
+    .folio-content--mist  { background: var(--color-mist); }
+
+    .folio-bg-number {
+      position: absolute;
+      bottom: -0.1em;
+      right: -0.04em;
+      font-family: var(--font-display);
+      font-size: 30vw;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--color-bronze);
+      opacity: 0.055;
+      pointer-events: none;
+      user-select: none;
+    }
+    .folio-content--dark .folio-bg-number { color: var(--color-cream); opacity: 0.04; }
+
+    .folio-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 500px;
+    }
+
+    .folio-tag {
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-bronze);
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+    .folio-tag--stone { color: var(--color-stone); }
+
+    .folio-name {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 5.5vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.0;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+    .folio-name--light { color: var(--color-cream); }
+
+    .folio-rule {
+      width: 36px;
+      height: 1px;
+      background: var(--color-bronze);
+      margin-bottom: 1.5rem;
+    }
+
+    .folio-meta-row {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .folio-price {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+      font-weight: 300;
+      color: var(--color-bronze);
+      line-height: 1;
+    }
+    .folio-period {
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-stone);
+    }
+    .folio-period--dim { color: rgba(212,195,170,0.55); }
+
+    .folio-desc {
+      font-family: var(--font-ui);
+      font-size: var(--text-body);
+      font-weight: 300;
+      color: var(--color-ink);
+      line-height: 1.85;
+      max-width: 420px;
+      margin-bottom: 1.5rem;
+    }
+    .folio-desc--light { color: var(--color-stone); }
+
+    .folio-bullets {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.6rem;
+      margin-bottom: 2.5rem;
+    }
+    .folio-bullets li {
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-bronze-dk);
+      padding: 0.25rem 0.65rem;
+      border: 1px solid rgba(190,150,103,0.25);
+    }
+    .folio-bullets--light li {
+      color: rgba(212,195,170,0.7);
+      border-color: rgba(212,195,170,0.2);
+    }
+
+    .folio-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-ink);
+      text-decoration: none;
+      transition: gap 0.4s ease;
+    }
+    .folio-cta:hover { gap: 1.4rem; }
+    .folio-cta svg { flex-shrink: 0; transition: transform 0.4s ease; }
+    .folio-cta:hover svg { transform: translateX(4px); }
+    .folio-cta--light { color: var(--color-stone); }
+    .folio-cta--light:hover { color: var(--color-cream); }
+
+    /* ─── FOLIO ART PANELS ────────────────────────────────────── */
+    .folio-art {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .folio-art--01 { background: var(--color-stone); }
+    .folio-art--02 { background: #0f0803; }
+    .folio-art--03 { background: var(--color-cream); }
+
+    .folio-art svg {
+      width: 72%;
+      height: 72%;
+      opacity: 0.9;
+    }
+
+    /* ─── FOLIO SIDE PROGRESS NAV ─────────────────────────────── */
+    #folio-nav {
+      position: fixed;
+      right: 2.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    #folio-nav.visible {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .fnav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      flex-direction: row-reverse;
+    }
+    .fnav-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(212,195,170,0.3);
+      transition: background 0.4s ease, transform 0.4s ease;
+      flex-shrink: 0;
+    }
+    .fnav-item.active .fnav-dot {
+      background: var(--color-bronze);
+      transform: scale(1.6);
+    }
+    .fnav-label {
+      font-family: var(--font-ui);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(212,195,170,0.35);
+      white-space: nowrap;
+      transition: color 0.4s ease;
+      text-shadow: 0 0 8px rgba(0,0,0,0.5);
+    }
+    .fnav-item.active .fnav-label { color: var(--color-bronze); }
+
+    /* ─── FOLIO CONTENT REVEAL ────────────────────────────────── */
+    .folio-inner {
+      --folio-enter: translateY(24px);
+    }
+    .folio-inner .folio-reveal {
+      opacity: 0;
+      transform: var(--folio-enter);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .folio-inner.entered .folio-reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .folio-inner .folio-reveal:nth-child(1) { transition-delay: 0.05s; }
+    .folio-inner .folio-reveal:nth-child(2) { transition-delay: 0.15s; }
+    .folio-inner .folio-reveal:nth-child(3) { transition-delay: 0.22s; }
+    .folio-inner .folio-reveal:nth-child(4) { transition-delay: 0.30s; }
+    .folio-inner .folio-reveal:nth-child(5) { transition-delay: 0.37s; }
+    .folio-inner .folio-reveal:nth-child(6) { transition-delay: 0.43s; }
+    .folio-inner .folio-reveal:nth-child(7) { transition-delay: 0.48s; }
+
+    /* ─── THREE.JS SECTION ───────────────────────────────────────── */
+    #threejs-section {
+      position: relative;
+      height: 100vh;
+      background: var(--color-ink);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    #three-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .three-overlay {
+      position: relative;
+      z-index: 2;
+      padding: 0 4rem;
+      pointer-events: none;
+    }
+    .three-label {
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-bronze);
+      margin-bottom: 1.5rem;
+    }
+    .three-headline {
+      font-family: var(--font-display);
+      font-size: var(--text-display);
+      font-weight: 300;
+      color: var(--color-cream);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      max-width: 600px;
+    }
+    .three-sub {
+      font-family: var(--font-ui);
+      font-size: var(--text-body);
+      font-weight: 300;
+      color: var(--color-stone);
+      max-width: 420px;
+      line-height: 1.8;
+    }
+
+    /* ─── TESTIMONIALS ───────────────────────────────────────────── */
+    #testimonials {
+      background: var(--color-cream);
+      padding: 8rem 4rem;
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .testimonials-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      width: 100%;
+      position: relative;
+    }
+    .testimonial-quote-mark {
+      font-family: var(--font-display);
+      font-size: 10rem;
+      line-height: 0.5;
+      color: var(--color-bronze);
+      opacity: 0.4;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .testimonial-slide {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .testimonial-slide.active {
+      display: flex;
+    }
+    .testimonial-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.2vw, 2rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--color-ink);
+      line-height: 1.6;
+      max-width: 780px;
+      margin-bottom: 2.5rem;
+    }
+    .testimonial-rule {
+      width: 40px;
+      height: 1px;
+      background: var(--color-stone);
+      margin-bottom: 1.25rem;
+    }
+    .testimonial-name {
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-variant: small-caps;
+      color: var(--color-ink);
+      margin-bottom: 0.25rem;
+    }
+    .testimonial-role {
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 300;
+      color: var(--color-bronze);
+    }
+
+    .testimonial-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .testimonial-arrow {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--color-stone);
+      font-size: 1.2rem;
+      transition: color 0.3s ease;
+      padding: 0.5rem;
+      line-height: 1;
+    }
+    .testimonial-arrow:hover { color: var(--color-ink); }
+    .testimonial-dots {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .testimonial-dot {
+      width: 32px;
+      height: 1px;
+      background: var(--color-stone);
+      position: relative;
+      cursor: pointer;
+    }
+    .testimonial-dot-fill {
+      position: absolute;
+      top: 0; left: 0;
+      height: 100%;
+      background: var(--color-bronze);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .testimonial-dot.active .testimonial-dot-fill { width: 100%; }
+
+    /* ─── LIBRARY ────────────────────────────────────────────────── */
+    #library {
+      background: var(--color-ink);
+      padding: 8rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .library-stats {
+      display: flex;
+      border-top: 1px solid rgba(212,195,170,0.2);
+      border-bottom: 1px solid rgba(212,195,170,0.2);
+      margin-bottom: 5rem;
+    }
+    .library-stat {
+      flex: 1;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border-right: 1px solid rgba(212,195,170,0.2);
+    }
+    .library-stat:last-child { border-right: none; }
+    .library-stat-number {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 3rem);
+      font-weight: 300;
+      color: var(--color-bronze);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .library-stat-label {
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-stone);
+    }
+    .library-content {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4rem;
+      align-items: center;
+    }
+    .library-text {}
+    .library-label {
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-bronze);
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+    }
+    .library-headline {
+      font-family: var(--font-display);
+      font-size: var(--text-display);
+      font-weight: 300;
+      color: var(--color-cream);
+      line-height: 1.1;
+      margin-bottom: 2rem;
+    }
+    .library-body {
+      font-family: var(--font-ui);
+      font-size: var(--text-body);
+      font-weight: 300;
+      color: var(--color-stone);
+      line-height: 1.9;
+      max-width: 580px;
+      margin-bottom: 2.5rem;
+    }
+    .library-access {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      max-width: 420px;
+    }
+    .library-access-item {
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 300;
+      color: var(--color-stone);
+      letter-spacing: 0.05em;
+    }
+    .library-access-item strong {
+      display: block;
+      color: var(--color-cream);
+      font-weight: 400;
+      margin-bottom: 0.2rem;
+    }
+    .library-book-svg {
+      flex-shrink: 0;
+      opacity: 0.15;
+    }
+
+    /* ─── MEMBERSHIP + EMPLOYMENT ────────────────────────────────── */
+    #membership {
+      background: var(--color-cream);
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      min-height: 70vh;
+    }
+    .membership-col {
+      padding: 6rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .membership-divider {
+      background: var(--color-bronze);
+      opacity: 0.3;
+    }
+    .membership-label {
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-bronze);
+      margin-bottom: 1.5rem;
+    }
+    .membership-headline {
+      font-family: var(--font-display);
+      font-size: var(--text-large);
+      font-weight: 300;
+      color: var(--color-ink);
+      line-height: 1.2;
+      margin-bottom: 2rem;
+    }
+    .membership-benefits {
+      list-style: none;
+      margin-bottom: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .membership-benefits li {
+      font-family: var(--font-ui);
+      font-size: var(--text-body);
+      font-weight: 300;
+      color: var(--color-ink);
+      padding-left: 1.25rem;
+      position: relative;
+    }
+    .membership-benefits li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--color-bronze);
+    }
+    .btn-outline-ink {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-ink);
+      border: 1px solid var(--color-ink);
+      padding: 0.9rem 1.8rem;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.3s ease;
+      align-self: flex-start;
+    }
+    .btn-outline-ink::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--color-ink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .btn-outline-ink:hover { color: var(--color-cream); }
+    .btn-outline-ink:hover::before { transform: scaleX(1); }
+    .btn-outline-ink span { position: relative; z-index: 1; }
+
+    .job-card {
+      border: 1px solid var(--color-stone);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    .job-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--color-bronze);
+    }
+    .job-company {
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-bronze);
+      margin-bottom: 0.5rem;
+    }
+    .job-role {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 2vw, 1.8rem);
+      font-weight: 300;
+      color: var(--color-ink);
+      margin-bottom: 0.5rem;
+    }
+    .job-type {
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 300;
+      color: var(--color-stone);
+      margin-bottom: 1rem;
+    }
+    .job-detail {
+      font-family: var(--font-ui);
+      font-size: var(--text-body);
+      font-weight: 300;
+      color: var(--color-ink);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+    .job-link {
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-bronze);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: gap 0.3s ease;
+    }
+    .job-link:hover { gap: 0.8rem; }
+
+    /* ─── CONTACT ────────────────────────────────────────────────── */
+    #contact {
+      background: var(--color-ink);
+      padding: 8rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .contact-label {
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-bronze);
+      margin-bottom: 1.5rem;
+    }
+    .contact-headline {
+      font-family: var(--font-display);
+      font-size: var(--text-display);
+      font-weight: 300;
+      color: var(--color-cream);
+      line-height: 1.1;
+      margin-bottom: 3rem;
+    }
+    .contact-info-block {
+      margin-bottom: 2rem;
+    }
+    .contact-info-label {
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-bronze);
+      margin-bottom: 0.5rem;
+    }
+    .contact-info-value {
+      font-family: var(--font-ui);
+      font-size: var(--text-body);
+      font-weight: 300;
+      color: var(--color-stone);
+      line-height: 1.8;
+    }
+    .contact-info-value a {
+      color: var(--color-stone);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .contact-info-value a:hover { color: var(--color-cream); }
+    .contact-hours {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.4rem 1.5rem;
+      font-family: var(--font-ui);
+      font-size: var(--text-body);
+      font-weight: 300;
+      color: var(--color-stone);
+    }
+    .contact-hours dt { color: var(--color-cream); font-weight: 400; }
+    .contact-socials {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .contact-social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-stone);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .contact-social-link:hover { color: var(--color-bronze); }
+    .contact-social-link svg { width: 16px; height: 16px; fill: currentColor; }
+
+    /* ─── FORM ───────────────────────────────────────────────────── */
+    .enrollment-form {
+      background: rgba(244,237,224,0.05);
+      border: 1px solid rgba(190,150,103,0.3);
+      backdrop-filter: blur(8px);
+      padding: 3rem;
+    }
+    .form-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2vw, 1.8rem);
+      font-weight: 300;
+      color: var(--color-cream);
+      margin-bottom: 2rem;
+    }
+    .form-field {
+      margin-bottom: 1.25rem;
+    }
+    .form-field label {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-stone);
+      margin-bottom: 0.5rem;
+    }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(212,195,170,0.3);
+      padding: 0.75rem 0;
+      font-family: var(--font-ui);
+      font-size: var(--text-body);
+      font-weight: 300;
+      color: var(--color-cream);
+      transition: border-color 0.3s ease;
+      outline: none;
+      appearance: none;
+    }
+    .form-field select option { background: var(--color-ink); color: var(--color-cream); }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--color-bronze);
+    }
+    .form-field textarea {
+      resize: none;
+      height: 80px;
+      line-height: 1.6;
+    }
+    .form-field input::placeholder,
+    .form-field textarea::placeholder {
+      color: rgba(212,195,170,0.4);
+    }
+    .form-submit {
+      width: 100%;
+      margin-top: 1.75rem;
+      padding: 1rem;
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-ink);
+      background: var(--color-bronze);
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .form-submit:hover { background: var(--color-bronze-dk); }
+    .form-note {
+      font-family: var(--font-ui);
+      font-size: 0.68rem;
+      font-weight: 300;
+      color: rgba(212,195,170,0.5);
+      text-align: center;
+      margin-top: 1rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────────────── */
+    footer {
+      background: var(--color-ink);
+      border-top: 1px solid var(--color-bronze);
+      padding: 4rem 4rem 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 4rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(212,195,170,0.1);
+      margin-bottom: 2rem;
+    }
+    .footer-logo { margin-bottom: 1rem; }
+    .footer-logo svg { height: 24px; }
+    .footer-tagline {
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 300;
+      color: var(--color-stone);
+      line-height: 1.7;
+      margin-bottom: 0.5rem;
+    }
+    .footer-badge {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-bronze);
+      border: 1px solid rgba(190,150,103,0.3);
+      padding: 0.3rem 0.7rem;
+      margin-top: 0.5rem;
+    }
+    .footer-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .footer-nav a {
+      font-family: var(--font-ui);
+      font-size: var(--text-body);
+      font-weight: 300;
+      color: var(--color-stone);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .footer-nav a:hover { color: var(--color-cream); }
+    .footer-contact-info {
+      font-family: var(--font-ui);
+      font-size: var(--text-body);
+      font-weight: 300;
+      color: var(--color-stone);
+      line-height: 1.9;
+    }
+    .footer-contact-info a {
+      color: var(--color-stone);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .footer-contact-info a:hover { color: var(--color-cream); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-ui);
+      font-size: var(--text-label);
+      font-weight: 300;
+      color: rgba(212,195,170,0.4);
+    }
+    .footer-bottom a {
+      color: rgba(212,195,170,0.4);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .footer-bottom a:hover { color: var(--color-stone); }
+
+    /* ─── SCROLL REVEAL ──────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      #main-nav { padding: 1.25rem 2rem; }
+      #main-nav.scrolled { padding: 0.875rem 2rem; }
+      .hero-content { padding: 0 2rem; }
+      #contact { gap: 3rem; padding: 6rem 2rem; }
+      #library { padding: 6rem 2rem; }
+      .membership-col { padding: 4rem 2rem; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+
+      #hero { min-height: 100svh; }
+      .hero-content { padding: 0 1.5rem; }
+      .hero-ghost { font-size: 60vw; }
+
+      #heritage { grid-template-columns: 1fr; }
+      .heritage-left { padding: 4rem 1.5rem; min-height: 50vh; }
+      .heritage-right { padding: 4rem 1.5rem; }
+
+      #folio-nav { display: none; }
+      .course-folio {
+        position: relative;
+        height: auto;
+        min-height: 100svh;
+        grid-template-columns: 1fr;
+      }
+      .folio-content {
+        padding: 6rem 1.5rem 3rem;
+      }
+      .folio-art {
+        height: 45vw;
+        min-height: 200px;
+      }
+      .folio-bg-number { font-size: 50vw; }
+
+      #threejs-section { height: 80vh; }
+      .three-overlay { padding: 0 1.5rem; }
+
+      #testimonials { padding: 5rem 1.5rem; }
+
+      #library { padding: 5rem 1.5rem; }
+      .library-content { grid-template-columns: 1fr; }
+      .library-book-svg { display: none; }
+      .library-stats { flex-wrap: wrap; }
+      .library-stat { flex: 1 1 50%; border-right: none; border-bottom: 1px solid rgba(212,195,170,0.2); }
+
+      #membership { grid-template-columns: 1fr; }
+      .membership-divider { display: none; }
+      .membership-col { padding: 4rem 1.5rem; }
+
+      #contact { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem; }
+
+      footer { padding: 3rem 1.5rem 1.5rem; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+
+      .folio-content { padding: 5rem 1.5rem 3rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-ghost { font-size: 60vw; opacity: 0.05; }
+      .hero-content { padding: 0 1.25rem; }
+      .enrollment-form { padding: 2rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo" aria-label="La Confianza">
+    <svg viewBox="0 0 220 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="24" font-family="'Cormorant Garamond', serif" font-size="22" font-weight="300" fill="#f4ede0" letter-spacing="1">La Confianza</text>
+    </svg>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hero">Inicio</a></li>
+    <li><a href="#heritage">La Escuela</a></li>
+    <li><a href="#courses-wrapper">Cursos</a></li>
+    <li><a href="#library">Biblioteca</a></li>
+    <li><a href="#membership">Socios</a></li>
+    <li><a href="#contact">Contacto</a></li>
+  </ul>
+  <button class="nav-hamburger" aria-label="Abrir menú" id="hamburger-btn">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE OVERLAY -->
+<div class="nav-overlay" id="nav-overlay">
+  <button class="overlay-close" id="overlay-close">✕</button>
+  <ul class="overlay-links">
+    <li><a href="#hero" class="overlay-link">Inicio</a></li>
+    <li><a href="#heritage" class="overlay-link">La Escuela</a></li>
+    <li><a href="#courses-wrapper" class="overlay-link">Cursos</a></li>
+    <li><a href="#library" class="overlay-link">Biblioteca</a></li>
+    <li><a href="#membership" class="overlay-link">Socios</a></li>
+    <li><a href="#contact" class="overlay-link">Contacto</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-ghost" id="hero-ghost">1865</div>
+  <div class="hero-content">
+    <div class="hero-rule" id="hero-rule"></div>
+    <p class="hero-label" id="hero-label">Madrid · Desde 1865</p>
+    <h1 class="hero-headline" id="hero-headline">La Confianza</h1>
+    <p class="hero-sub" id="hero-sub">Escuela Superior de Sastrería</p>
+    <p class="hero-body" id="hero-body">La institución de sastrería más longeva de España. Desde 1865, formamos artesanos que llevan la precisión del corte y la nobleza del tejido al más alto nivel.</p>
+    <a href="#courses-wrapper" class="hero-cta" id="hero-cta"><span>Conocer los Cursos</span></a>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<section id="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-content">Fundada en 1865 · La Escuela Superior de Sastrería · Madrid · 160 Años de Tradición · Artesanía de Alta Precisión · Bolsa de Empleo · Biblioteca Especializada ·&nbsp;</span>
+    <span class="marquee-content">Fundada en 1865 · La Escuela Superior de Sastrería · Madrid · 160 Años de Tradición · Artesanía de Alta Precisión · Bolsa de Empleo · Biblioteca Especializada ·&nbsp;</span>
+    <span class="marquee-content">Fundada en 1865 · La Escuela Superior de Sastrería · Madrid · 160 Años de Tradición · Artesanía de Alta Precisión · Bolsa de Empleo · Biblioteca Especializada ·&nbsp;</span>
+  </div>
+</section>
+
+<!-- HERITAGE -->
+<section id="heritage">
+  <div class="heritage-left">
+    <div class="heritage-quote-wrap">
+      <blockquote class="heritage-quote">
+        "Heredera de la antigua Sociedad de Sastres de España, la más longeva institución de sastrería del país."
+      </blockquote>
+      <div class="heritage-attribution">
+        <div class="heritage-attribution-rule"></div>
+        <p class="heritage-attribution-text">Fundada el 24 de Noviembre de 1865</p>
+      </div>
+    </div>
+  </div>
+  <div class="heritage-right">
+    <p class="heritage-right-label">Nuestra Historia</p>
+    <div class="timeline-item" data-reveal>
+      <span class="timeline-year">1865</span>
+      <p class="timeline-desc">Fundación como Sociedad de Sastres de España, con el propósito de preservar el oficio y la tradición artesanal del corte y confección.</p>
+    </div>
+    <div class="timeline-item" data-reveal>
+      <span class="timeline-year">1902</span>
+      <p class="timeline-desc">Traslado a Calle Jardines, consolidando la institución en el corazón del Madrid artesanal. Apertura de los primeros talleres de formación.</p>
+    </div>
+    <div class="timeline-item" data-reveal>
+      <span class="timeline-year">1959</span>
+      <p class="timeline-desc">Creación de la Escuela Superior de Sastrería, formalando la enseñanza del corte, patronaje y confección para las generaciones futuras.</p>
+    </div>
+    <div class="timeline-item" data-reveal>
+      <span class="timeline-year">Hoy</span>
+      <p class="timeline-desc">160 años formando artesanos. La única escuela en España que mantiene viva la tradición completa de la alta sastrería masculina y femenina.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES — Stacking Folios -->
+<div id="courses-wrapper">
+
+  <!-- Fixed side progress nav -->
+  <div id="folio-nav">
+    <div class="fnav-item active" data-folio="0">
+      <div class="fnav-dot"></div>
+      <span class="fnav-label">Costura</span>
+    </div>
+    <div class="fnav-item" data-folio="1">
+      <div class="fnav-dot"></div>
+      <span class="fnav-label">Corte</span>
+    </div>
+    <div class="fnav-item" data-folio="2">
+      <div class="fnav-dot"></div>
+      <span class="fnav-label">Tecnología</span>
+    </div>
+  </div>
+
+  <!-- Folio 01 — Costura Artesanal -->
+  <div class="course-folio" data-folio="0" style="z-index:1;">
+    <div class="folio-content folio-content--light">
+      <span class="folio-bg-number" aria-hidden="true">01</span>
+      <div class="folio-inner">
+        <span class="folio-tag folio-reveal">Programa I · 314 horas</span>
+        <h3 class="folio-name folio-reveal">Costura<br>Artesanal</h3>
+        <div class="folio-rule folio-reveal"></div>
+        <div class="folio-meta-row folio-reveal">
+          <span class="folio-price">€200</span>
+          <span class="folio-period">Octubre–Junio</span>
+        </div>
+        <p class="folio-desc folio-reveal">El programa fundamental. Costura a mano y máquina, acabados de alta costura, montaje completo de prendas desde cero.</p>
+        <ul class="folio-bullets folio-reveal">
+          <li>Costura básica</li><li>Montaje</li><li>Acabados</li>
+          <li>Overlock</li><li>Ojales</li><li>Bolsillos</li>
+        </ul>
+        <a href="#contact" class="folio-cta folio-reveal">
+          <span>Matricularse</span>
+          <svg width="20" height="8" viewBox="0 0 20 8" fill="none"><path d="M0 4h17M13.5 1l3.5 3-3.5 3" stroke="currentColor" stroke-width="0.9"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="folio-art folio-art--01">
+      <!-- CSS Art: Thread Spool — concentric circles, a needle, pure geometry -->
+      <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Concentric rings — spool of thread -->
+        <circle cx="200" cy="200" r="180" stroke="#be9667" stroke-width="0.5" opacity="0.3"/>
+        <circle cx="200" cy="200" r="155" stroke="#be9667" stroke-width="0.5" opacity="0.35"/>
+        <circle cx="200" cy="200" r="130" stroke="#be9667" stroke-width="0.8" opacity="0.4"/>
+        <circle cx="200" cy="200" r="105" stroke="#be9667" stroke-width="0.8" opacity="0.45"/>
+        <circle cx="200" cy="200" r="80"  stroke="#be9667" stroke-width="1"   opacity="0.5"/>
+        <circle cx="200" cy="200" r="55"  stroke="#be9667" stroke-width="1.2" opacity="0.55"/>
+        <circle cx="200" cy="200" r="30"  stroke="#be9667" stroke-width="1.5" opacity="0.65"/>
+        <!-- Centre dot -->
+        <circle cx="200" cy="200" r="4" fill="#be9667" opacity="0.7"/>
+        <!-- Crosshair lines -->
+        <line x1="200" y1="15" x2="200" y2="385" stroke="#be9667" stroke-width="0.4" opacity="0.18"/>
+        <line x1="15" y1="200" x2="385" y2="200" stroke="#be9667" stroke-width="0.4" opacity="0.18"/>
+        <!-- Needle: thin elongated shape -->
+        <line x1="280" y1="110" x2="178" y2="210" stroke="#8a6840" stroke-width="1.5" opacity="0.6"/>
+        <ellipse cx="284" cy="107" rx="5" ry="2.5" transform="rotate(-45 284 107)" stroke="#8a6840" stroke-width="1" fill="none" opacity="0.5"/>
+        <!-- Thread line from needle -->
+        <path d="M 282 112 Q 240 160 200 200" stroke="#be9667" stroke-width="0.7" stroke-dasharray="3 4" opacity="0.4"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Folio 02 — Corte de Sastrería -->
+  <div class="course-folio" data-folio="1" style="z-index:2;">
+    <div class="folio-content folio-content--dark">
+      <span class="folio-bg-number" aria-hidden="true">02</span>
+      <div class="folio-inner">
+        <span class="folio-tag folio-tag--stone folio-reveal">Programa II · 260 horas</span>
+        <h3 class="folio-name folio-name--light folio-reveal">Corte de<br>Sastrería</h3>
+        <div class="folio-rule folio-reveal"></div>
+        <div class="folio-meta-row folio-reveal">
+          <span class="folio-price">€200</span>
+          <span class="folio-period folio-period--dim">Octubre–Mayo</span>
+        </div>
+        <p class="folio-desc folio-desc--light folio-reveal">El corazón de la sastrería. Patronaje, escalado y prueba para hombre, mujer y niño. Ajuste perfecto sobre el cuerpo real.</p>
+        <ul class="folio-bullets folio-bullets--light folio-reveal">
+          <li>Patronaje base</li><li>Escalado</li><li>Prueba</li>
+          <li>Hombre</li><li>Mujer</li><li>Niño</li>
+        </ul>
+        <a href="#contact" class="folio-cta folio-cta--light folio-reveal">
+          <span>Matricularse</span>
+          <svg width="20" height="8" viewBox="0 0 20 8" fill="none"><path d="M0 4h17M13.5 1l3.5 3-3.5 3" stroke="currentColor" stroke-width="0.9"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="folio-art folio-art--02">
+      <!-- CSS Art: Scissors / Sharp diagonal cut — geometric precision -->
+      <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Large bold diagonal — the cut line -->
+        <line x1="60" y1="340" x2="340" y2="60" stroke="#be9667" stroke-width="1.5" opacity="0.5"/>
+        <!-- Sharp rhombus — a pattern piece -->
+        <polygon points="200,40 360,200 200,360 40,200" stroke="#be9667" stroke-width="1" fill="none" opacity="0.35"/>
+        <polygon points="200,80 320,200 200,320 80,200" stroke="#be9667" stroke-width="0.6" fill="none" opacity="0.25"/>
+        <!-- Small corner marks — tailor's notches -->
+        <line x1="190" y1="40" x2="210" y2="40" stroke="#be9667" stroke-width="1.5" opacity="0.6"/>
+        <line x1="360" y1="190" x2="360" y2="210" stroke="#be9667" stroke-width="1.5" opacity="0.6"/>
+        <line x1="190" y1="360" x2="210" y2="360" stroke="#be9667" stroke-width="1.5" opacity="0.6"/>
+        <line x1="40" y1="190" x2="40" y2="210" stroke="#be9667" stroke-width="1.5" opacity="0.6"/>
+        <!-- Centre cross -->
+        <line x1="200" y1="185" x2="200" y2="215" stroke="#be9667" stroke-width="1" opacity="0.7"/>
+        <line x1="185" y1="200" x2="215" y2="200" stroke="#be9667" stroke-width="1" opacity="0.7"/>
+        <circle cx="200" cy="200" r="5" stroke="#be9667" stroke-width="1" opacity="0.7"/>
+        <!-- Grid of small dots — grain line indicators -->
+        <g opacity="0.2">
+          <circle cx="120" cy="120" r="2" fill="#be9667"/>
+          <circle cx="160" cy="120" r="2" fill="#be9667"/>
+          <circle cx="200" cy="120" r="2" fill="#be9667"/>
+          <circle cx="240" cy="120" r="2" fill="#be9667"/>
+          <circle cx="280" cy="120" r="2" fill="#be9667"/>
+          <circle cx="120" cy="160" r="2" fill="#be9667"/>
+          <circle cx="280" cy="160" r="2" fill="#be9667"/>
+          <circle cx="120" cy="240" r="2" fill="#be9667"/>
+          <circle cx="280" cy="240" r="2" fill="#be9667"/>
+          <circle cx="120" cy="280" r="2" fill="#be9667"/>
+          <circle cx="160" cy="280" r="2" fill="#be9667"/>
+          <circle cx="200" cy="280" r="2" fill="#be9667"/>
+          <circle cx="240" cy="280" r="2" fill="#be9667"/>
+          <circle cx="280" cy="280" r="2" fill="#be9667"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Folio 03 — Tecnología Textil -->
+  <div class="course-folio" data-folio="2" style="z-index:3;">
+    <div class="folio-content folio-content--mist">
+      <span class="folio-bg-number" aria-hidden="true">03</span>
+      <div class="folio-inner">
+        <span class="folio-tag folio-reveal">Programa III · 180 horas</span>
+        <h3 class="folio-name folio-reveal">Tecnología<br>Textil</h3>
+        <div class="folio-rule folio-reveal"></div>
+        <div class="folio-meta-row folio-reveal">
+          <span class="folio-price">Consultar</span>
+          <span class="folio-period">Flexible</span>
+        </div>
+        <p class="folio-desc folio-reveal">Patronaje industrial, grading y diseño técnico. El puente entre la artesanía y la producción a escala.</p>
+        <ul class="folio-bullets folio-reveal">
+          <li>Patronaje industrial</li><li>Grading</li>
+          <li>Diseño técnico</li><li>Fichas técnicas</li>
+        </ul>
+        <a href="#contact" class="folio-cta folio-reveal">
+          <span>Solicitar información</span>
+          <svg width="20" height="8" viewBox="0 0 20 8" fill="none"><path d="M0 4h17M13.5 1l3.5 3-3.5 3" stroke="currentColor" stroke-width="0.9"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="folio-art folio-art--03">
+      <!-- CSS Art: Technical grid — industrial pattern making -->
+      <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Fine grid -->
+        <g stroke="#be9667" stroke-width="0.4" opacity="0.2">
+          <line x1="40" y1="40" x2="40" y2="360"/><line x1="80" y1="40" x2="80" y2="360"/>
+          <line x1="120" y1="40" x2="120" y2="360"/><line x1="160" y1="40" x2="160" y2="360"/>
+          <line x1="200" y1="40" x2="200" y2="360"/><line x1="240" y1="40" x2="240" y2="360"/>
+          <line x1="280" y1="40" x2="280" y2="360"/><line x1="320" y1="40" x2="320" y2="360"/>
+          <line x1="360" y1="40" x2="360" y2="360"/>
+          <line x1="40" y1="40" x2="360" y2="40"/><line x1="40" y1="80" x2="360" y2="80"/>
+          <line x1="40" y1="120" x2="360" y2="120"/><line x1="40" y1="160" x2="360" y2="160"/>
+          <line x1="40" y1="200" x2="360" y2="200"/><line x1="40" y1="240" x2="360" y2="240"/>
+          <line x1="40" y1="280" x2="360" y2="280"/><line x1="40" y1="320" x2="360" y2="320"/>
+          <line x1="40" y1="360" x2="360" y2="360"/>
+        </g>
+        <!-- Armhole/shoulder curve — a signature tailoring shape -->
+        <path d="M 80 120 Q 80 200 160 240 Q 200 260 240 240 Q 320 200 320 120" stroke="#8a6840" stroke-width="1.2" opacity="0.55"/>
+        <!-- Grain line (vertical arrow) -->
+        <line x1="200" y1="260" x2="200" y2="340" stroke="#be9667" stroke-width="1" opacity="0.6"/>
+        <line x1="196" y1="268" x2="200" y2="260" stroke="#be9667" stroke-width="1" opacity="0.6"/>
+        <line x1="204" y1="268" x2="200" y2="260" stroke="#be9667" stroke-width="1" opacity="0.6"/>
+        <line x1="196" y1="332" x2="200" y2="340" stroke="#be9667" stroke-width="1" opacity="0.6"/>
+        <line x1="204" y1="332" x2="200" y2="340" stroke="#be9667" stroke-width="1" opacity="0.6"/>
+        <!-- Measurement ticks -->
+        <line x1="80" y1="115" x2="80" y2="125" stroke="#be9667" stroke-width="1" opacity="0.5"/>
+        <line x1="320" y1="115" x2="320" y2="125" stroke="#be9667" stroke-width="1" opacity="0.5"/>
+        <line x1="75" y1="240" x2="85" y2="240" stroke="#be9667" stroke-width="1" opacity="0.5"/>
+        <!-- Seam allowance dashed line -->
+        <path d="M 100 130 Q 100 208 170 244 Q 200 258 230 244 Q 300 208 300 130" stroke="#be9667" stroke-width="0.7" stroke-dasharray="4 5" opacity="0.3"/>
+      </svg>
+    </div>
+  </div>
+
+</div>
+
+<!-- THREE.JS SECTION -->
+<section id="threejs-section">
+  <canvas id="three-canvas"></canvas>
+  <div class="three-overlay">
+    <p class="three-label reveal">El Arte de la Sastrería</p>
+    <h2 class="three-headline reveal">Precisión en<br>cada puntada</h2>
+    <p class="three-sub reveal">Desde los tejidos hasta los patrones, enseñamos la sastrería completa — el dominio absoluto de cada fase del proceso.</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-inner">
+    <span class="testimonial-quote-mark">"</span>
+
+    <div class="testimonial-slide active" data-index="0">
+      <p class="testimonial-text">La Escuela me enseñó que la sastrería no es un oficio — es un lenguaje. Cada patrón cuenta una historia, cada costura dice algo sobre quien la hace.</p>
+      <div class="testimonial-rule"></div>
+      <p class="testimonial-name">Eduardo Robles Mata</p>
+      <p class="testimonial-role">Sastre — Sastrería de lujo, Madrid</p>
+    </div>
+
+    <div class="testimonial-slide" data-index="1">
+      <p class="testimonial-text">Llevo veinte años en este oficio y todo empezó aquí. La Confianza me dio la base técnica que ningún otro lugar podía darme. Rigor sin dogma, tradición sin rigidez.</p>
+      <div class="testimonial-rule"></div>
+      <p class="testimonial-name">Fabián Martínez</p>
+      <p class="testimonial-role">Maestro Sastre — Taller propio, Barcelona</p>
+    </div>
+
+    <div class="testimonial-slide" data-index="2">
+      <p class="testimonial-text">Como diseñadora venía buscando técnica. Encontré mucho más: una forma de pensar la ropa desde el cuerpo humano, no desde la pantalla. Eso no tiene precio.</p>
+      <div class="testimonial-rule"></div>
+      <p class="testimonial-name">Macarena Solís</p>
+      <p class="testimonial-role">Diseñadora de Moda — Colección propia, Sevilla</p>
+    </div>
+
+    <div class="testimonial-slide" data-index="3">
+      <p class="testimonial-text">El rigor que exige la Escuela es el mismo que exige el cliente. Cuando terminas aquí, sabes que puedes afrontar cualquier encargo con los recursos para resolverlo.</p>
+      <div class="testimonial-rule"></div>
+      <p class="testimonial-name">Santiago Meca</p>
+      <p class="testimonial-role">Sastre — Capas Seseña, Madrid</p>
+    </div>
+
+    <div class="testimonial-controls">
+      <button class="testimonial-arrow" id="prev-testimonial">←</button>
+      <div class="testimonial-dots">
+        <div class="testimonial-dot active" data-dot="0"><div class="testimonial-dot-fill"></div></div>
+        <div class="testimonial-dot" data-dot="1"><div class="testimonial-dot-fill"></div></div>
+        <div class="testimonial-dot" data-dot="2"><div class="testimonial-dot-fill"></div></div>
+        <div class="testimonial-dot" data-dot="3"><div class="testimonial-dot-fill"></div></div>
+      </div>
+      <button class="testimonial-arrow" id="next-testimonial">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- LIBRARY -->
+<section id="library">
+  <div class="library-stats">
+    <div class="library-stat">
+      <span class="library-stat-number" data-count="150">0</span>
+      <span class="library-stat-label">Años de Archivo</span>
+    </div>
+    <div class="library-stat">
+      <span class="library-stat-number" data-count="4">0</span>
+      <span class="library-stat-label">Idiomas</span>
+    </div>
+    <div class="library-stat">
+      <span class="library-stat-number">Únicos</span>
+      <span class="library-stat-label">Tratados Históricos</span>
+    </div>
+    <div class="library-stat">
+      <span class="library-stat-number">Libre</span>
+      <span class="library-stat-label">Acceso para Socios</span>
+    </div>
+  </div>
+
+  <div class="library-content">
+    <div class="library-text">
+      <p class="library-label reveal">Biblioteca Especializada</p>
+      <h2 class="library-headline reveal">Una biblioteca única<br>en España</h2>
+      <p class="library-body reveal">Nuestra colección reúne tratados de sastrería en inglés, francés, americano y español que datan de los siglos XIX y XX. Estudios anatómicos para el vestido, guías de indumentaria profesional para el clero, militares y cuerpos diplomáticos, y manuales técnicos que no existen en ninguna otra institución del país.</p>
+      <div class="library-access reveal">
+        <div class="library-access-item">
+          <strong>Dirección</strong>
+          Calle Fuencarral 45, 2ª
+        </div>
+        <div class="library-access-item">
+          <strong>Acceso</strong>
+          Socios y alumnos
+        </div>
+        <div class="library-access-item">
+          <strong>Lun–Vie</strong>
+          10:00–20:00
+        </div>
+        <div class="library-access-item">
+          <strong>Sábado</strong>
+          11:00–15:00
+        </div>
+      </div>
+    </div>
+    <svg class="library-book-svg" width="200" height="260" viewBox="0 0 200 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="180" height="240" rx="2" stroke="#f4ede0" stroke-width="1"/>
+      <rect x="20" y="10" width="8" height="240" fill="rgba(244,237,224,0.2)"/>
+      <line x1="40" y1="50" x2="170" y2="50" stroke="#f4ede0" stroke-width="0.5" opacity="0.5"/>
+      <line x1="40" y1="70" x2="170" y2="70" stroke="#f4ede0" stroke-width="0.5" opacity="0.3"/>
+      <line x1="40" y1="90" x2="140" y2="90" stroke="#f4ede0" stroke-width="0.5" opacity="0.3"/>
+      <line x1="40" y1="110" x2="160" y2="110" stroke="#f4ede0" stroke-width="0.5" opacity="0.3"/>
+      <line x1="40" y1="130" x2="130" y2="130" stroke="#f4ede0" stroke-width="0.5" opacity="0.3"/>
+      <text x="40" y="46" font-family="serif" font-size="10" fill="#f4ede0" opacity="0.6">Arte de la Sastrería</text>
+      <line x1="10" y1="200" x2="190" y2="200" stroke="#be9667" stroke-width="0.5" opacity="0.4"/>
+      <text x="40" y="225" font-family="serif" font-size="8" fill="#be9667" opacity="0.5">La Confianza · Est. 1865</text>
+    </svg>
+  </div>
+</section>
+
+<!-- MEMBERSHIP + EMPLOYMENT -->
+<section id="membership">
+  <div class="membership-col">
+    <p class="membership-label reveal">Comunidad Profesional</p>
+    <h2 class="membership-headline reveal">Únete al gremio<br>más antiguo<br>de España</h2>
+    <ul class="membership-benefits reveal">
+      <li>Networking con profesionales del sector</li>
+      <li>Acceso a todos los cursos con descuento</li>
+      <li>Biblioteca especializada sin restricciones</li>
+      <li>Bolsa de empleo exclusiva para socios</li>
+    </ul>
+    <a href="#contact" class="btn-outline-ink reveal"><span>Ser Socio</span></a>
+  </div>
+  <div class="membership-divider"></div>
+  <div class="membership-col">
+    <p class="membership-label reveal">Empleo</p>
+    <h2 class="membership-headline reveal">Tu carrera<br>en la sastrería</h2>
+    <div class="job-card reveal">
+      <p class="job-company">Capas Seseña — est. 1901</p>
+      <h3 class="job-role">Cortador Artesanal</h3>
+      <p class="job-type">Contrato indefinido · Madrid</p>
+      <p class="job-detail">3–4 meses de formación con el maestro cortador saliente. Incorporación inmediata para candidato con nivel medio-alto en patronaje y corte masculino.</p>
+      <a href="#contact" class="job-link">Ver Oferta →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT + ENROLLMENT -->
+<section id="contact">
+  <div class="contact-left">
+    <p class="contact-label">Contacto</p>
+    <h2 class="contact-headline">Comenzar<br>es fácil</h2>
+
+    <div class="contact-info-block">
+      <p class="contact-info-label">Dirección</p>
+      <p class="contact-info-value">Calle Fuencarral 45, 2ª Planta<br>28004 Madrid</p>
+    </div>
+
+    <div class="contact-info-block">
+      <p class="contact-info-label">Teléfono</p>
+      <p class="contact-info-value"><a href="tel:+34915214835">+34 915 214 835</a></p>
+    </div>
+
+    <div class="contact-info-block">
+      <p class="contact-info-label">Email</p>
+      <p class="contact-info-value"><a href="mailto:laconfianza@laconfianzasastres.org">laconfianza@laconfianzasastres.org</a></p>
+    </div>
+
+    <div class="contact-info-block">
+      <p class="contact-info-label">Horario</p>
+      <dl class="contact-hours">
+        <dt>Lun–Vie</dt><dd>10:00–22:00</dd>
+        <dt>Sábado</dt><dd>11:00–21:00</dd>
+      </dl>
+    </div>
+
+    <div class="contact-socials">
+      <a href="#" class="contact-social-link">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Facebook
+      </a>
+      <a href="#" class="contact-social-link">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        YouTube
+      </a>
+    </div>
+  </div>
+
+  <div class="contact-right">
+    <form class="enrollment-form" id="enrollment-form">
+      <h3 class="form-title">Solicitar Información</h3>
+
+      <div class="form-field">
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Su nombre" required>
+      </div>
+
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required>
+      </div>
+
+      <div class="form-field">
+        <label for="telefono">Teléfono</label>
+        <input type="tel" id="telefono" name="telefono" placeholder="+34 600 000 000">
+      </div>
+
+      <div class="form-field">
+        <label for="curso">Curso de interés</label>
+        <select id="curso" name="curso">
+          <option value="">Seleccionar curso</option>
+          <option value="costura">Costura Artesanal</option>
+          <option value="corte">Corte de Sastrería</option>
+          <option value="tecnologia">Tecnología Textil</option>
+          <option value="socio">Información sobre socios</option>
+          <option value="otro">Otro</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" placeholder="¿En qué podemos ayudarle?"></textarea>
+      </div>
+
+      <button type="submit" class="form-submit">Solicitar Información</button>
+      <p class="form-note">Las plazas son limitadas. La matrícula abre el 1 de mayo.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">
+        <svg viewBox="0 0 200 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="0" y="21" font-family="'Cormorant Garamond', serif" font-size="20" font-weight="300" fill="#f4ede0" letter-spacing="1">La Confianza</text>
+        </svg>
+      </div>
+      <p class="footer-tagline">Asociación de Sastres de España<br>La institución más longeva del gremio.</p>
+      <span class="footer-badge">Est. 1865</span>
+    </div>
+
+    <nav aria-label="Footer navigation">
+      <ul class="footer-nav">
+        <li><a href="#hero">Inicio</a></li>
+        <li><a href="#heritage">La Escuela</a></li>
+        <li><a href="#courses-wrapper">Cursos</a></li>
+        <li><a href="#library">Biblioteca</a></li>
+        <li><a href="#membership">Socios</a></li>
+        <li><a href="#membership">Bolsa de Empleo</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer-contact-info">
+      <p>Calle Fuencarral 45, 2ª Planta</p>
+      <p>28004 Madrid, España</p>
+      <br>
+      <p><a href="tel:+34915214835">+34 915 214 835</a></p>
+      <p><a href="mailto:laconfianza@laconfianzasastres.org">laconfianza@laconfianzasastres.org</a></p>
+      <br>
+      <p>Lun–Vie 10:00–22:00</p>
+      <p>Sáb 11:00–21:00</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 La Confianza · G28388262</p>
+    <p><a href="#">Política de Privacidad</a> · <a href="#">Aviso Legal</a></p>
+  </div>
+</footer>
+
+<script>
+// ─── LENIS SMOOTH SCROLL ──────────────────────────────────────────────
+const lenis = new Lenis({
+  duration: 1.4,
+  easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+});
+
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add(time => lenis.raf(time * 1000));
+gsap.ticker.lagSmoothing(0);
+
+// ─── GSAP SETUP ───────────────────────────────────────────────────────
+gsap.registerPlugin(ScrollTrigger);
+
+// ─── NAVIGATION ──────────────────────────────────────────────────────
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 80);
+}, { passive: true });
+
+// Nav stagger on load
+gsap.from('.nav-links li', {
+  opacity: 0,
+  y: -10,
+  duration: 0.5,
+  stagger: 0.08,
+  delay: 0.3,
+  ease: 'power2.out'
+});
+
+// Hamburger
+const hamburgerBtn = document.getElementById('hamburger-btn');
+const navOverlay = document.getElementById('nav-overlay');
+const overlayClose = document.getElementById('overlay-close');
+const overlayLinks = document.querySelectorAll('.overlay-link');
+
+function openOverlay() {
+  navOverlay.classList.add('open');
+  lenis.stop();
+  overlayLinks.forEach((link, i) => {
+    link.style.transitionDelay = (i * 0.07 + 0.1) + 's';
+  });
+}
+function closeOverlay() {
+  navOverlay.classList.remove('open');
+  lenis.start();
+  overlayLinks.forEach(link => link.style.transitionDelay = '0s');
+}
+
+hamburgerBtn.addEventListener('click', openOverlay);
+overlayClose.addEventListener('click', closeOverlay);
+overlayLinks.forEach(link => link.addEventListener('click', closeOverlay));
+
+// ─── HERO ANIMATION ───────────────────────────────────────────────────
+const heroTl = gsap.timeline({ delay: 0.2 });
+heroTl
+  .to('#hero-rule', { opacity: 1, width: '60px', duration: 0.6, ease: 'power2.out' })
+  .to('#hero-label', { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 0.3)
+  .to('#hero-headline', { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, 0.5)
+  .to('#hero-sub', { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 0.7)
+  .to('#hero-body', { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 0.85)
+  .to('#hero-cta', { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 0.95);
+
+gsap.set('#hero-headline', { y: 30 });
+gsap.set('#hero-sub', { y: 20 });
+gsap.set('#hero-body', { y: 20 });
+gsap.set('#hero-cta', { y: 20 });
+
+// Ghost 1865 breathing
+gsap.to('#hero-ghost', {
+  scale: 1.03,
+  duration: 4,
+  ease: 'sine.inOut',
+  yoyo: true,
+  repeat: -1
+});
+
+// ─── HERITAGE TIMELINE ─────────────────────────────────────────────────
+const timelineItems = document.querySelectorAll('.timeline-item');
+timelineItems.forEach((item, i) => {
+  gsap.to(item, {
+    opacity: 1,
+    y: 0,
+    duration: 0.6,
+    ease: 'power2.out',
+    scrollTrigger: {
+      trigger: '#heritage',
+      start: 'top 70%',
+      toggleActions: 'play none none none'
+    },
+    delay: i * 0.12
+  });
+});
+
+// ─── COURSES — STACKING FOLIOS ────────────────────────────────────────
+const folioNav = document.getElementById('folio-nav');
+const folioNavItems = document.querySelectorAll('.fnav-item');
+const folios = document.querySelectorAll('.course-folio');
+
+function setActiveFolio(index) {
+  folioNavItems.forEach((item, i) => item.classList.toggle('active', i === index));
+}
+
+// Show/hide the side nav and trigger content reveals
+folios.forEach((folio, i) => {
+  const inner = folio.querySelector('.folio-inner');
+
+  ScrollTrigger.create({
+    trigger: folio,
+    start: 'top 80%',
+    onEnter: () => {
+      inner.classList.add('entered');
+    }
+  });
+
+  ScrollTrigger.create({
+    trigger: folio,
+    start: 'top top',
+    end: 'bottom top',
+    onEnter: () => {
+      folioNav.classList.add('visible');
+      setActiveFolio(i);
+    },
+    onLeaveBack: () => {
+      if (i === 0) folioNav.classList.remove('visible');
+      setActiveFolio(Math.max(0, i - 1));
+    },
+    onLeave: () => {
+      if (i === folios.length - 1) folioNav.classList.remove('visible');
+    }
+  });
+});
+
+// Click on side nav dots to scroll to that folio
+folioNavItems.forEach((item, i) => {
+  item.addEventListener('click', () => {
+    lenis.scrollTo(folios[i], { offset: 0, duration: 1.6 });
+  });
+});
+
+// ─── GENERAL SCROLL REVEALS ────────────────────────────────────────────
+document.querySelectorAll('.reveal').forEach(el => {
+  gsap.to(el, {
+    opacity: 1,
+    y: 0,
+    duration: 0.7,
+    ease: 'power2.out',
+    scrollTrigger: {
+      trigger: el,
+      start: 'top 85%',
+      toggleActions: 'play none none none'
+    }
+  });
+});
+gsap.set('.reveal', { opacity: 0, y: 30 });
+
+// ─── TESTIMONIAL SLIDER ────────────────────────────────────────────────
+const slides = document.querySelectorAll('.testimonial-slide');
+const dots = document.querySelectorAll('.testimonial-dot');
+let currentSlide = 0;
+let autoAdvance;
+
+function goToSlide(index) {
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide = (index + slides.length) % slides.length;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+}
+
+function startAutoAdvance() {
+  clearInterval(autoAdvance);
+  autoAdvance = setInterval(() => goToSlide(currentSlide + 1), 6000);
+}
+
+document.getElementById('prev-testimonial').addEventListener('click', () => {
+  goToSlide(currentSlide - 1);
+  startAutoAdvance();
+});
+document.getElementById('next-testimonial').addEventListener('click', () => {
+  goToSlide(currentSlide + 1);
+  startAutoAdvance();
+});
+
+dots.forEach((dot, i) => {
+  dot.addEventListener('click', () => {
+    goToSlide(i);
+    startAutoAdvance();
+  });
+});
+
+startAutoAdvance();
+
+// ─── LIBRARY COUNTER ──────────────────────────────────────────────────
+const counters = document.querySelectorAll('[data-count]');
+ScrollTrigger.create({
+  trigger: '#library',
+  start: 'top 70%',
+  onEnter: () => {
+    counters.forEach(counter => {
+      const target = parseInt(counter.getAttribute('data-count'));
+      gsap.to({ val: 0 }, {
+        val: target,
+        duration: 1.5,
+        ease: 'power2.out',
+        onUpdate: function() {
+          counter.textContent = Math.round(this.targets()[0].val) + (target === 150 ? '+' : '');
+        }
+      });
+    });
+  }
+});
+
+// ─── THREE.JS ─────────────────────────────────────────────────────────
+(function() {
+  const canvas = document.getElementById('three-canvas');
+  const section = document.getElementById('threejs-section');
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(section.offsetWidth, section.offsetHeight);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.2;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, section.offsetWidth / section.offsetHeight, 0.1, 100);
+  camera.position.set(5, 0, 8);
+  camera.lookAt(0, 0, 0);
+
+  // Lights
+  const dirLight = new THREE.DirectionalLight(0xbe9667, 3);
+  dirLight.position.set(3, 3, 3);
+  scene.add(dirLight);
+
+  const fillLight = new THREE.DirectionalLight(0xf4ede0, 0.4);
+  fillLight.position.set(-3, 0, 2);
+  scene.add(fillLight);
+
+  const ambientLight = new THREE.AmbientLight(0x160c06, 1);
+  scene.add(ambientLight);
+
+  // Icosahedron
+  const geo = new THREE.IcosahedronGeometry(2, 4);
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0xbe9667,
+    metalness: 0.8,
+    roughness: 0.2,
+    envMapIntensity: 1
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.set(2.5, 0, 0);
+  scene.add(mesh);
+
+  // Inner wireframe
+  const wireGeo = new THREE.IcosahedronGeometry(2.05, 1);
+  const wireMat = new THREE.MeshBasicMaterial({
+    color: 0xbe9667,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.08
+  });
+  const wireMesh = new THREE.Mesh(wireGeo, wireMat);
+  wireMesh.position.copy(mesh.position);
+  scene.add(wireMesh);
+
+  let scrollSpeed = 1;
+
+  ScrollTrigger.create({
+    trigger: '#threejs-section',
+    start: 'top bottom',
+    end: 'bottom top',
+    onUpdate: self => {
+      scrollSpeed = 1 + self.velocity * 0.002;
+      camera.position.z = 8 + self.progress * 2;
+    }
+  });
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const speed = Math.min(Math.abs(scrollSpeed), 4) * 0.001;
+    mesh.rotation.x += 0.001 + speed;
+    mesh.rotation.y += 0.003 + speed * 1.5;
+    wireMesh.rotation.copy(mesh.rotation);
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  // Resize
+  window.addEventListener('resize', () => {
+    const w = section.offsetWidth;
+    const h = section.offsetHeight;
+    renderer.setSize(w, h);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  });
+})();
+
+// ─── FORM SUBMIT ──────────────────────────────────────────────────────
+document.getElementById('enrollment-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = this.querySelector('.form-submit');
+  const original = btn.textContent;
+  btn.textContent = 'Enviado — Nos pondremos en contacto';
+  btn.style.background = '#8a6840';
+  setTimeout(() => {
+    btn.textContent = original;
+    btn.style.background = '';
+    this.reset();
+  }, 4000);
+});
+
+</script>
+</body>
+</html>
